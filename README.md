@@ -1,75 +1,76 @@
-# React + TypeScript + Vite
+# Jelajah Indonesia
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website travelling premium yang berfokus pada destinasi wisata di Indonesia. Seluruh antarmuka, konten, dan bahasa menggunakan **Bahasa Indonesia**. Proyek ini berfokus pada **Frontend Development** dengan penekanan pada desain visual yang premium, modern, elegan, dan interaktif, serta animasi yang halus.
 
-Currently, two official plugins are available:
+![Jelajah Indonesia](public/images/raja-ampat.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Fitur
 
-## React Compiler
+- **Autentikasi** — halaman Masuk & Daftar (simulasi front-end via `localStorage`)
+- **Beranda** — hero parallax, statistik, destinasi unggulan, keunggulan, paket, pengalaman, testimoni, galeri, CTA
+- **Destinasi** — pencarian, filter kategori/region, dan pengurutan
+- **Detail Destinasi** — galeri, highlight, aktivitas, dan panel pemesanan
+- **Pengalaman**, **Paket Wisata** (dengan modal itinerary), **Galeri** (lightbox), **Testimoni** (carousel)
+- **Tentang Kami** & **Kontak** (form + FAQ accordion)
+- **Checkout** — ringkasan pesanan, kupon, metode pembayaran
+- **E-Ticket** — konfirmasi pemesanan, QR, dan **unduh tiket sebagai PNG**
+- **Ekstra** — dark/light mode, navbar transparan→solid saat scroll, wishlist/favorit, keranjang, toast notifikasi, back-to-top, halaman 404, dan desain responsif
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Teknologi
 
-## Expanding the ESLint configuration
+- [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/) — build tool
+- [Tailwind CSS](https://tailwindcss.com/) — styling & design system
+- [Framer Motion](https://www.framer.com/motion/) — animasi
+- [React Router](https://reactrouter.com/) — routing
+- [Lucide React](https://lucide.dev/) — ikon
+- [html-to-image](https://github.com/bubkoo/html-to-image) — unduh e-ticket
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Menjalankan Proyek
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# instal dependensi
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# jalankan server pengembangan
+npm run dev
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# build untuk produksi
+npm run build
 
+# pratinjau hasil build
+npm run preview
+
+# lint
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Buka [http://localhost:5173](http://localhost:5173) di browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🔑 Akun Demo
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Autentikasi disimulasikan di sisi klien — masukkan email & kata sandi apa pun untuk masuk. Contoh:
+
+- **Email:** `tamu@jelajahindonesia.id`
+- **Kata Sandi:** `rahasia123`
+
+Kupon checkout demo: `JELAJAH10` (diskon 10%).
+
+## 📁 Struktur Proyek
 
 ```
+src/
+├── components/
+│   ├── layout/     # Navbar, Footer, Layout, AuthShell
+│   └── ui/         # Reveal, Logo, StarRating, kartu, PageHero, FakeQR
+├── context/        # Theme, Auth, AppState (cart/wishlist), Toast
+├── data/           # data destinasi & konten
+├── lib/            # util format, motion variants, order
+├── pages/          # seluruh halaman
+├── App.tsx         # routing
+└── main.tsx        # entry + provider
+```
+
+## 📝 Catatan
+
+Ini adalah proyek **frontend-only** untuk keperluan portfolio. Tidak ada backend, pembayaran, atau pengiriman email/SMS yang sesungguhnya — semua alur (auth, pembayaran, e-ticket) disimulasikan di sisi klien.
