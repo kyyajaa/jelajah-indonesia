@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --fg: 15 20 36;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-malam-50 text-malam-900 font-sans antialiased transition-colors duration-300;
+  }
+  .dark body {
+    @apply bg-malam-950 text-malam-100;
+  }
+  ::selection {
+    @apply bg-laut-500/30;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-laut-500/40 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-laut-500/70;
+  }
+}
+
+@layer components {
+  .container-xl {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-laut-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-laut-500 text-white shadow-soft hover:bg-laut-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-accent {
+    @apply btn bg-senja-500 text-white shadow-soft hover:bg-senja-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn bg-white/10 text-current backdrop-blur ring-1 ring-inset ring-black/10 hover:bg-white/20 dark:ring-white/15;
+  }
+  .btn-outline {
+    @apply btn border border-laut-500/40 text-laut-700 bg-transparent hover:bg-laut-500/10 dark:text-laut-300;
+  }
+  .card {
+    @apply rounded-3xl bg-white shadow-card ring-1 ring-black/5 transition-all duration-500 dark:bg-malam-900 dark:ring-white/10;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl ring-1 ring-black/5 dark:bg-malam-900/60 dark:ring-white/10;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-laut-500/10 px-3 py-1 text-xs font-semibold text-laut-700 dark:bg-laut-400/15 dark:text-laut-200;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-senja-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-senja-600 dark:text-senja-300;
+  }
+  .heading-xl {
+    @apply font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .heading-lg {
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl;
+  }
+  .text-muted {
+    @apply text-malam-500 dark:text-malam-300;
+  }
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-laut-500 after:transition-all after:duration-300 hover:after:w-full;
+  }
+  .input-field {
+    @apply w-full rounded-2xl border border-black/10 bg-white/60 px-4 py-3 text-sm outline-none transition-all placeholder:text-malam-400 focus:border-laut-500 focus:ring-4 focus:ring-laut-500/15 dark:border-white/10 dark:bg-malam-900/60 dark:placeholder:text-malam-400;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-laut-500 via-laut-400 to-senja-400 bg-clip-text text-transparent;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
